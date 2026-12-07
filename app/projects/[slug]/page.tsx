@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { projects } from "../../../lib/projects";
 import { notFound } from "next/navigation";
+import { FavoriteButton } from "./favorite-button";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -9,7 +10,6 @@ type Props = {
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
 
-  
   await new Promise((resolve) => setTimeout(resolve, 2000));
 
   if (slug === "broken") {
@@ -32,12 +32,16 @@ export default async function ProjectPage({ params }: Props) {
         {project.description}
       </p>
 
-      <Link
-        href="/projects"
-        className="text-blue-500 underline"
-      >
-        Back to Projects
-      </Link>
+      <FavoriteButton />
+
+      <div>
+        <Link
+          href="/projects"
+          className="text-blue-500 underline"
+        >
+          Back to Projects
+        </Link>
+      </div>
     </main>
   );
 }
