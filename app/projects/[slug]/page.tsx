@@ -34,7 +34,7 @@ export default async function ProjectPage({ params }: Props) {
 
       <FavoriteButton />
 
-      <div>
+      <div className="mt-6">
         <Link
           href="/projects"
           className="text-blue-500 underline"
